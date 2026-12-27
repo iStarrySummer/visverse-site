@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><title>VISVerse</title><meta name="robots" content="noindex,nofollow"><link rel="license" href="./LICENSE.txt"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/><meta charset="utf-8"><meta http-equiv="x-ua-compatible" content="ie=edge"><link rel="icon" href="./images/galaxy.svg"/><style>body {
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+    }</style></head><body><script>// 应用脚本加载前使用工作台底色，避免深色页面刷新时闪白
+    try {
+      const params = new URLSearchParams(location.search);
+      if (!['classic', 'map', 'json', 'network'].some(key => params.has(key))) {
+        document.body.style.background = localStorage.getItem('visverse.mode') === 'light' ? '#eef2f8' : '#040712';
+      }
+    } catch {}</script><script defer="defer" src="vosviewer-online.8d1a953db0c04b822fcf.bundle.js"></script></body></html>
