@@ -2,10 +2,26 @@
       padding: 0;
       margin: 0;
       overflow: hidden;
-    }</style></head><body><script>// 应用脚本加载前使用工作台底色，避免深色页面刷新时闪白
+    }</style><link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/InterLatin.woff2"><script>
+(()=>{
+const routes={"semantic":["vosviewer-online.25547b74e289fe88356b.bundle.js","vosviewer-online.a555c593761c51af1652.bundle.js","vosviewer-online.1e18a83c778a9c46b5b0.bundle.js","vosviewer-online.c4b9c618be7b84806289.bundle.js","vosviewer-online.10287839bf27bc3c2b20.bundle.js"],"teams":["vosviewer-online.25547b74e289fe88356b.bundle.js","vosviewer-online.1a15a8560922b817279f.bundle.js","vosviewer-online.1e18a83c778a9c46b5b0.bundle.js","vosviewer-online.c4b9c618be7b84806289.bundle.js","vosviewer-online.5731639e28e52d4d5305.bundle.js"],"library":["vosviewer-online.25547b74e289fe88356b.bundle.js","vosviewer-online.1e18a83c778a9c46b5b0.bundle.js","vosviewer-online.a59ea6f0fcbc37434b02.bundle.js"]},q=new URLSearchParams(location.search),view=q.get('view');
+const active=(!q.has('record')&&q.get('source')!=='personal'&&['teams','library'].includes(view))?view:'semantic';
+function hint(href,rel){
+ const link=document.createElement('link');link.rel=rel;link.as='script';link.href=href;
+ document.head.appendChild(link)
+}
+routes[active].forEach(file=>hint(file,'preload'));
+const net=navigator.connection;
+if(net&&(net.saveData||/2g|3g/.test(net.effectiveType)))return;
+addEventListener('load',()=>setTimeout(()=>{
+ if(document.hidden)return;
+ for(const file of new Set(Object.values(routes).flat()))if(!routes[active].includes(file))hint(file,'prefetch')
+},600),{once:true})
+})();
+</script></head><body><script>// 应用脚本加载前使用工作台底色，避免深色页面刷新时闪白
     try {
       const params = new URLSearchParams(location.search);
       if (!['classic', 'map', 'json', 'network'].some(key => params.has(key))) {
         document.body.style.background = localStorage.getItem('visverse.mode') === 'light' ? '#eef2f8' : '#040712';
       }
-    } catch {}</script><script defer="defer" src="vosviewer-online.8d1a953db0c04b822fcf.bundle.js"></script></body></html>
+    } catch {}</script><script defer="defer" src="vosviewer-online.1f7589086426d0cc362b.bundle.js"></script></body></html>
